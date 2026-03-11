@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Makeup Gallery 360</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script>
+      AFRAME.registerComponent('termino-glosario', {
+        init: function () {
+          var el = this.el;
+          var img = el.querySelector('.img-obj');
+          var label = el.querySelector('.nombres-etiqueta');
+          var panel = el.querySelector('.info-panel');
+          var btnClose = el.querySelector('.btn-close');
+
+          el.addEventListener('click', function () {
+            if (panel.getAttribute('visible')) return;
+            img.setAttribute('visible', false);
+            img.classList.remove('clickable');
+            if(label) label.setAttribute('visible', false);
+            panel.setAttribute('visible', true);
+            panel.setAttribute('scale', '1 1 1');
+            btnClose.classList.add('clickable');
+          });
+
+          btnClose.addEventListener('click', function (evt) {
+            evt.stopPropagation();
+            panel.setAttribute('visible', false);
+            panel.setAttribute('scale', '0.001 0.001 0.001');
+            img.setAttribute('visible', true);
+            img.classList.add('clickable');
+            if(label) label.setAttribute('visible', true);
+            btnClose.classList.remove('clickable');
+          });
+        }
+      });
+
+   AFRAME.registerComponent('control-video', {
+  init: function () {
+    var video = document.querySelector('#mi-video-local');
+    var el = this.el; // El botón plano
+    var texto = el.querySelector('a-text');
+
+    el.addEventListener('click', function () {
+      if (!video) return;
+
+      if (video.paused) {
+        video.play();
+        video.muted = false; // Activa el sonido
+        texto.setAttribute('value', 'PAUSE');
+        el.setAttribute('material', 'color', '#4CAF50'); // Verde cuando suena
+      } else {
+        video.pause();
+        texto.setAttribute('value', 'PLAY');
+        el.setAttribute('material', 'color', '#F44336'); // Rojo cuando para
+      }
+    });
+  }
+});
+
+
+    </script>
+  </head>
+  <body>
+    <a-scene raycaster="objects: .clickable">
+      <a-assets>
+        <img id="sky360" src="img/sky.jpg">
+        <img id="img-1" src="img/agua termal.jpg"> <img id="img-2" src="img/base.jpg">
+        <img id="img-3" src="img/bb cream.jpg"> <img id="img-4" src="img/blush.jpg">
+        <img id="img-5" src="img/contorno.jpg"> <img id="img-6" src="img/contouring.jpg">
+        <img id="img-7" src="img/corrector.jpg"> <img id="img-8" src="img/eyeliner.jpg">
+        <img id="img-9" src="img/fijador maquillaje.jpg"> <img id="img-10" src="img/gloss.jpg">
+        <img id="img-11" src="img/goupillon.jpg"> <img id="img-12" src="img/iluminador.jpg">
+        <img id="img-13" src="img/linea de agua.jpg"> <img id="img-14" src="img/matificante.jpg">
+        <img id="img-15" src="img/nude.jpg"> <img id="img-16" src="img/primer.jpg">
+        <img id="img-17" src="img/shimmer.jpg"> <img id="img-18" src="img/smokey.jpg">
+        <img id="img-19" src="img/swatch.jpg"> <img id="img-20" src="img/waterproof.jpg">
+        <video id="mi-video-local" src="img/sl.mp4" autoplay loop="true" crossorigin="anonymous" muted></video>
+      </a-assets>
+
+      <a-sky src="#sky360"></a-sky>
+
+      <a-entity id="rig" position="0 0 0">
+        <a-entity camera look-controls wasd-controls position="0 1.6 0">
+          <a-entity cursor="fuse: true; fuseTimeout: 1200" position="0 0 -1"
+                    geometry="primitive: ring; radiusInner: 0.02; radiusOuter: 0.03"
+                    material="color: white; shader: flat">
+          </a-entity>
+        </a-entity>
+      </a-entity>
+
+      <a-mixin id="panel-style" geometry="primitive: plane; width: 2.5; height: 1.5" material="color: #4b0082; opacity: 0.9"></a-mixin>
+      <a-mixin id="image-rect" geometry="primitive: plane; width: 1.8; height: 1.2" material="shader: flat; side: double"></a-mixin>
+
+      <a-entity rotation="0 0 0"><a-entity position="0 3 -6" termino-glosario>
+        <a-image class="img-obj clickable" mixin="image-rect" src="#img-1"></a-image>
+        <a-text value="Agua Termal" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text>
+        <a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+            <a-text value="AGUA TERMAL
+
+            Spray de agua mineral 
+            que hidrata y refresca 
+            la piel." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity>
+      </a-entity></a-entity>
+
+      <a-entity rotation="0 36 0"><a-entity position="0 3 -6" termino-glosario>
+        <a-image class="img-obj clickable" mixin="image-rect" src="#img-3"></a-image>
+        <a-text value="BB Cream" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text>
+        <a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style"><a-text value="BB CREAM
+            
+            Crema ligera con color 
+        que hidrata, protege y 
+        da cobertura suave." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity>
+      </a-entity></a-entity>
+
+      <a-entity rotation="0 72 0"><a-entity position="0 3 -6" termino-glosario>
+        <a-image class="img-obj clickable" mixin="image-rect" src="#img-5"></a-image>
+        <a-text value="Contorno" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text>
+        <a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+            <a-text value="CONTORNO
+
+            Maquillaje oscuro para 
+            definir y marcar facciones 
+            del rostro." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity>
+      </a-entity></a-entity>
+
+      <a-entity rotation="0 108 0"><a-entity position="0 3 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-7"></a-image><a-text value="Corrector" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+        <a-text value="CORRECTOR
+
+        Producto para cubrir ojeras, 
+        granitos o manchas." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 144 0"><a-entity position="0 3 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-9"></a-image><a-text value="Fijador" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+        <a-text value="FIJADOR
+        
+        Spray o polvo que ayuda 
+        a que el maquillaje dure mas." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 180 0"><a-entity position="0 3 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-11"></a-image>
+        <a-text value="Goupillon" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+            <a-text value="GOUPILLON
+            
+            Cepillo pequeño para 
+            peinar pestañas o cejas." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 216 0"><a-entity position="0 3 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-13"></a-image>
+        <a-text value="Linea de Agua" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+            <a-text value="LINEA DE AGUA
+            
+            Parte interna del parpado 
+            donde se aplica delineador." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 252 0"><a-entity position="0 3 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-15"></a-image><a-text value="Nude" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta">
+
+      </a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+        <a-text value="NUDE
+        
+        Tono de maquillaje parecido 
+        al color natural de la piel." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 288 0"><a-entity position="0 3 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-17"></a-image>
+        <a-text value="Shimmer" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+            <a-text value="SHIMMER
+            
+            Acabado con brillo o 
+            destellos." align="center">
+
+        </a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 324 0"><a-entity position="0 3 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-19"></a-image>
+        <a-text value="Swatch" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+            <a-text value="SWATCH
+            
+            Muestra de un maquillaje 
+            aplicada en la piel para ver 
+            su color." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 18 0"><a-entity position="0 1 -6" termino-glosario>
+        <a-image class="img-obj clickable" mixin="image-rect" src="#img-2"></a-image>
+        <a-text value="Base" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text>
+        <a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+            <a-text value="BASE
+
+            Producto que unifica 
+            el tono de la piel y 
+            cubre imperfecciones." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity>
+      </a-entity></a-entity>
+
+      <a-entity rotation="0 54 0"><a-entity position="0 1 -6" termino-glosario>
+        <a-image class="img-obj clickable" mixin="image-rect" src="#img-4"></a-image>
+        <a-text value="Blush" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text>
+        <a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+            <a-text value="BLUSH
+            
+            Rubor que da color a 
+            las mejillas." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity>
+      </a-entity></a-entity>
+
+      <a-entity rotation="0 90 0"><a-entity position="0 1 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-6"></a-image><a-text value="Contouring" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+        <a-text value="CONTOURING
+        
+        Tecnica de maquillaje para 
+        esculpir el rostro con luces 
+        y sombras." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 126 0"><a-entity position="0 1 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-8"></a-image><a-text value="Eyeliner" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+        <a-text value="EYELINER
+        
+        Delineador para marcar 
+        la línea de los ojos." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 162 0"><a-entity position="0 1 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-10"></a-image><a-text value="Gloss" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+        <a-text value="GLOSS
+        
+        Brillo labial que da efecto 
+        brillante a los labios." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 198 0"><a-entity position="0 1 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-12"></a-image><a-text value="Iluminador" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+        <a-text value="ILUMINADOR
+        
+        Producto que da brillo a 
+        ciertas zonas del rostro." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 234 0"><a-entity position="0 1 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-14"></a-image><a-text value="Matificante" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+        <a-text value="MATIFICANTE
+        
+        Producto que reduce el 
+        brillo de la piel." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 270 0"><a-entity position="0 1 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-16"></a-image><a-text value="Primer" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+        <a-text value="PRIMER
+        
+       Producto que se aplica antes 
+       del maquillaje para preparar 
+       la piel." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 306 0"><a-entity position="0 1 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-18"></a-image><a-text value="Smokey" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+        <a-text value="SMOKEY
+        
+        Estilo de maquillaje de 
+        ojos difuminado y oscuro." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-entity rotation="0 342 0"><a-entity position="0 1 -6" termino-glosario><a-image class="img-obj clickable" mixin="image-rect" src="#img-20"></a-image><a-text value="Waterproof" position="0 -0.8 0.1" align="center" width="5" class="nombres-etiqueta"></a-text><a-entity class="info-panel" visible="false" scale="0.001 0.001 0.001" position="0 0 0.2"><a-plane mixin="panel-style">
+        <a-text value="WATERPROOF
+        
+        Producto resistente 
+        al agua." align="center"></a-text><a-circle class="btn-close" radius="0.12" color="#ff4081" position="1.1 -0.6 0.02"></a-circle></a-plane></a-entity></a-entity></a-entity>
+
+      <a-light type="ambient" color="#ffffff" intensity="0.8"></a-light>
+
+    <a-entity id="techo-multimedia" position="0 5 0" rotation="90 0 0">
+  
+  <a-ring color="#4b0082" radius-inner="4.4" radius-outer="4.6" position="0 0 -0.05"></a-ring>
+  
+  <a-entity position="0 0 0" rotation="-0 0 0">
+  
+  <a-video 
+    src="#mi-video-local" 
+    width="6" 
+    height="3.5" 
+    material="shader: flat; side: double">
+  </a-video>
+
+  <a-plane 
+    class="clickable"
+    width="3" 
+    height="1" 
+    color="#4CAF50" 
+    position="0 -2.3 0.05"
+    control-video> 
+    
+    <a-text 
+        value="PLAY / PAUSE" 
+        align="center" 
+        width="10" 
+        color="white" 
+        position="0 0 0.1">
+    </a-text>
+  </a-plane>
+
+  <a-text 
+    value="SOY LUNA - SL.MP4" 
+    position="0 2 0.1" 
+    align="center" 
+    width="12">
+  </a-text>
+</a-entity>
+    </a-scene>
+  </body>
+</html>
